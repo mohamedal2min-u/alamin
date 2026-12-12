@@ -32,7 +32,7 @@ return new class extends Migration
         });
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE sales
             ADD CONSTRAINT chk_sales_payment_status
             CHECK (payment_status IN ('paid', 'partial', 'debt'))
@@ -40,7 +40,7 @@ return new class extends Migration
         }
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE sales
             ADD CONSTRAINT chk_sales_gross_amount
             CHECK (gross_amount >= 0)
@@ -48,7 +48,7 @@ return new class extends Migration
         }
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE sales
             ADD CONSTRAINT chk_sales_net_amount
             CHECK (net_amount >= 0)
@@ -56,14 +56,14 @@ return new class extends Migration
         }
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE sales
             ADD CONSTRAINT chk_sales_discount
             CHECK (discount_amount >= 0)
         ");
         }
 
-        DB::statement("
+        \App\Support\PgOnly::statement("
             CREATE INDEX idx_sales_unpaid
             ON sales (farm_id, sale_date)
             WHERE payment_status IN ('partial', 'debt')

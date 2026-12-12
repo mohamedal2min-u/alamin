@@ -19,7 +19,7 @@ return new class extends Migration
         });
 
         if (DB::getDriverName() !== 'sqlite') {
-            DB::statement("ALTER TABLE flock_water_logs ADD CONSTRAINT flock_water_logs_payment_status_check CHECK (payment_status IN ('paid', 'partial', 'unpaid') OR payment_status IS NULL)");
+            \App\Support\PgOnly::statement("ALTER TABLE flock_water_logs ADD CONSTRAINT flock_water_logs_payment_status_check CHECK (payment_status IN ('paid', 'partial', 'unpaid') OR payment_status IS NULL)");
         }
     }
 
@@ -29,7 +29,7 @@ return new class extends Migration
     public function down(): void
     {
         if (DB::getDriverName() !== 'sqlite') {
-            DB::statement("ALTER TABLE flock_water_logs DROP CONSTRAINT IF EXISTS flock_water_logs_payment_status_check");
+            \App\Support\PgOnly::statement("ALTER TABLE flock_water_logs DROP CONSTRAINT IF EXISTS flock_water_logs_payment_status_check");
         }
 
         Schema::table('flock_water_logs', function (Blueprint $table) {

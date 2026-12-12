@@ -23,7 +23,7 @@ return new class extends Migration
         });
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE farms
             ADD CONSTRAINT chk_farms_status
             CHECK (status IN ('pending_setup', 'active', 'suspended'))

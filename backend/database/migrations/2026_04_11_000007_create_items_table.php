@@ -29,7 +29,7 @@ return new class extends Migration
         });
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE items
             ADD CONSTRAINT chk_items_unit_value
             CHECK (unit_value > 0)
@@ -37,7 +37,7 @@ return new class extends Migration
         }
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE items
             ADD CONSTRAINT chk_items_status
             CHECK (status IN ('active', 'inactive'))

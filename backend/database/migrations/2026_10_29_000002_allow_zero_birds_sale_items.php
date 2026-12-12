@@ -11,8 +11,8 @@ return new class extends Migration
         if (DB::getDriverName() === 'sqlite') {
             return;
         }
-        DB::statement('ALTER TABLE sale_items DROP CONSTRAINT IF EXISTS chk_sale_items_birds_count');
-        DB::statement('ALTER TABLE sale_items ADD CONSTRAINT chk_sale_items_birds_count CHECK (birds_count >= 0)');
+        \App\Support\PgOnly::statement('ALTER TABLE sale_items DROP CONSTRAINT IF EXISTS chk_sale_items_birds_count');
+        \App\Support\PgOnly::statement('ALTER TABLE sale_items ADD CONSTRAINT chk_sale_items_birds_count CHECK (birds_count >= 0)');
     }
 
     public function down(): void
@@ -20,7 +20,7 @@ return new class extends Migration
         if (DB::getDriverName() === 'sqlite') {
             return;
         }
-        DB::statement('ALTER TABLE sale_items DROP CONSTRAINT IF EXISTS chk_sale_items_birds_count');
-        DB::statement('ALTER TABLE sale_items ADD CONSTRAINT chk_sale_items_birds_count CHECK (birds_count > 0)');
+        \App\Support\PgOnly::statement('ALTER TABLE sale_items DROP CONSTRAINT IF EXISTS chk_sale_items_birds_count');
+        \App\Support\PgOnly::statement('ALTER TABLE sale_items ADD CONSTRAINT chk_sale_items_birds_count CHECK (birds_count > 0)');
     }
 };

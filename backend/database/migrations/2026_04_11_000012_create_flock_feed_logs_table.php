@@ -33,14 +33,14 @@ return new class extends Migration
         });
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE flock_feed_logs
             ADD CONSTRAINT chk_feed_log_quantity
             CHECK (quantity > 0)
         ");
         }
 
-        DB::statement("
+        \App\Support\PgOnly::statement("
             CREATE INDEX idx_feed_logs_editable
             ON flock_feed_logs (flock_id, editable_until)
             WHERE editable_until IS NOT NULL

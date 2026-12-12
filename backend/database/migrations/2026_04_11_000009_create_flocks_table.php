@@ -27,7 +27,7 @@ return new class extends Migration
         });
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE flocks
             ADD CONSTRAINT chk_flocks_initial_count
             CHECK (initial_count > 0)
@@ -35,7 +35,7 @@ return new class extends Migration
         }
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE flocks
             ADD CONSTRAINT chk_flocks_status
             CHECK (status IN ('draft', 'active', 'closed', 'cancelled'))
@@ -43,7 +43,7 @@ return new class extends Migration
         }
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE flocks
             ADD CONSTRAINT chk_flocks_close_date
             CHECK (close_date IS NULL OR close_date >= start_date)
@@ -51,7 +51,7 @@ return new class extends Migration
         }
 
         // القيد الأهم: فوج نشط واحد فقط لكل مدجنة — partial unique index
-        DB::statement("
+        \App\Support\PgOnly::statement("
             CREATE UNIQUE INDEX uidx_flocks_one_active_per_farm
             ON flocks (farm_id)
             WHERE status = 'active'

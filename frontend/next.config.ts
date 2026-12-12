@@ -1,22 +1,13 @@
 import type { NextConfig } from 'next'
 
+// Built as plain static files (out/) so it runs on ordinary web hosting.
+// Login redirects, /flocks/<id> shells and image caching live in public/.htaccess.
 const nextConfig: NextConfig = {
+  output: 'export',
   images: {
-    remotePatterns: [
-      { protocol: 'http', hostname: 'localhost' },
-      { protocol: 'http', hostname: '192.168.0.210' },
-    ],
+    unoptimized: true,
   },
   allowedDevOrigins: ['192.168.0.210'],
-  // الصور الثابتة تُحفظ في المتصفح أسبوعاً (كانت تُعاد طلبها للتحقق في كل زيارة)
-  async headers() {
-    return [
-      {
-        source: '/:all*(png|jpg|jpeg|svg|webp|ico)',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
-      },
-    ]
-  },
 }
 
 export default nextConfig

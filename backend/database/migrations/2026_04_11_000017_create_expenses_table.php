@@ -41,7 +41,7 @@ return new class extends Migration
         });
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE expenses
             ADD CONSTRAINT chk_expenses_total_amount
             CHECK (total_amount >= 0)
@@ -49,7 +49,7 @@ return new class extends Migration
         }
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE expenses
             ADD CONSTRAINT chk_expenses_paid_amount
             CHECK (paid_amount >= 0)
@@ -57,7 +57,7 @@ return new class extends Migration
         }
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE expenses
             ADD CONSTRAINT chk_expenses_remaining_amount
             CHECK (remaining_amount >= 0)
@@ -65,14 +65,14 @@ return new class extends Migration
         }
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE expenses
             ADD CONSTRAINT chk_expenses_payment_status
             CHECK (payment_status IN ('paid', 'partial', 'debt'))
         ");
         }
 
-        DB::statement("
+        \App\Support\PgOnly::statement("
             CREATE INDEX idx_expenses_unpaid
             ON expenses (farm_id, entry_date)
             WHERE payment_status IN ('partial', 'debt')

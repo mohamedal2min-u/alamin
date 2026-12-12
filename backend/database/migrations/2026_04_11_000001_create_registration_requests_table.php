@@ -28,7 +28,7 @@ return new class extends Migration
         });
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE registration_requests
             ADD CONSTRAINT chk_reg_status
             CHECK (status IN ('pending', 'approved', 'rejected'))

@@ -19,9 +19,9 @@ return new class extends Migration
             return;
         }
 
-        DB::statement('ALTER TABLE model_has_roles DROP CONSTRAINT IF EXISTS model_has_roles_pkey');
-        DB::statement('ALTER TABLE model_has_roles ALTER COLUMN farm_id DROP NOT NULL');
-        DB::statement('ALTER TABLE model_has_roles ADD CONSTRAINT model_has_roles_role_model_type_primary PRIMARY KEY (role_id, model_id, model_type)');
+        \App\Support\PgOnly::statement('ALTER TABLE model_has_roles DROP CONSTRAINT IF EXISTS model_has_roles_pkey');
+        \App\Support\PgOnly::statement('ALTER TABLE model_has_roles ALTER COLUMN farm_id DROP NOT NULL');
+        \App\Support\PgOnly::statement('ALTER TABLE model_has_roles ADD CONSTRAINT model_has_roles_role_model_type_primary PRIMARY KEY (role_id, model_id, model_type)');
     }
 
     public function down(): void
@@ -30,8 +30,8 @@ return new class extends Migration
             return;
         }
 
-        DB::statement('ALTER TABLE model_has_roles DROP CONSTRAINT model_has_roles_role_model_type_primary');
-        DB::statement('ALTER TABLE model_has_roles ALTER COLUMN farm_id SET NOT NULL');
-        DB::statement('ALTER TABLE model_has_roles ADD CONSTRAINT model_has_roles_pkey PRIMARY KEY (farm_id, role_id, model_id, model_type)');
+        \App\Support\PgOnly::statement('ALTER TABLE model_has_roles DROP CONSTRAINT model_has_roles_role_model_type_primary');
+        \App\Support\PgOnly::statement('ALTER TABLE model_has_roles ALTER COLUMN farm_id SET NOT NULL');
+        \App\Support\PgOnly::statement('ALTER TABLE model_has_roles ADD CONSTRAINT model_has_roles_pkey PRIMARY KEY (farm_id, role_id, model_id, model_type)');
     }
 };

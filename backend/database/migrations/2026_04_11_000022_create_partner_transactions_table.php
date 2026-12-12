@@ -28,7 +28,7 @@ return new class extends Migration
         });
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE partner_transactions
             ADD CONSTRAINT chk_partner_txn_type
             CHECK (transaction_type IN ('deposit', 'withdraw', 'profit', 'loss', 'adjustment', 'settlement'))

@@ -26,7 +26,7 @@ return new class extends Migration
         });
 
         // فهرس جزئي: الأصناف ذات الرصيد الموجب فقط
-        DB::statement("
+        \App\Support\PgOnly::statement("
             CREATE INDEX idx_warehouse_items_low_stock
             ON warehouse_items (farm_id, item_id)
             WHERE current_quantity > 0

@@ -25,7 +25,7 @@ return new class extends Migration
         });
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE partners
             ADD CONSTRAINT chk_partners_status
             CHECK (status IN ('active', 'inactive'))

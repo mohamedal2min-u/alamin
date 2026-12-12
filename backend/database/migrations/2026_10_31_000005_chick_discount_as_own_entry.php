@@ -20,10 +20,10 @@ return new class extends Migration
                 $table->boolean('is_discount')->default(false);
             });
         }
-        DB::statement('ALTER TABLE expenses DROP CONSTRAINT IF EXISTS chk_expenses_total_amount');
-        DB::statement('ALTER TABLE expenses ADD CONSTRAINT chk_expenses_total_amount CHECK (total_amount >= 0 OR is_discount)');
-        DB::statement('ALTER TABLE expenses DROP CONSTRAINT IF EXISTS chk_expenses_paid_amount');
-        DB::statement('ALTER TABLE expenses ADD CONSTRAINT chk_expenses_paid_amount CHECK (paid_amount >= 0 OR is_discount)');
+        \App\Support\PgOnly::statement('ALTER TABLE expenses DROP CONSTRAINT IF EXISTS chk_expenses_total_amount');
+        \App\Support\PgOnly::statement('ALTER TABLE expenses ADD CONSTRAINT chk_expenses_total_amount CHECK (total_amount >= 0 OR is_discount)');
+        \App\Support\PgOnly::statement('ALTER TABLE expenses DROP CONSTRAINT IF EXISTS chk_expenses_paid_amount');
+        \App\Support\PgOnly::statement('ALTER TABLE expenses ADD CONSTRAINT chk_expenses_paid_amount CHECK (paid_amount >= 0 OR is_discount)');
 
         DB::transaction(function () {
             $chicks = DB::table('expenses')->where(['id' => 1, 'farm_id' => 6, 'flock_id' => 3])->first();

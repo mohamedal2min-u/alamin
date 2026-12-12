@@ -27,7 +27,7 @@ return new class extends Migration
         });
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE flock_mortalities
             ADD CONSTRAINT chk_mortality_quantity
             CHECK (quantity > 0)

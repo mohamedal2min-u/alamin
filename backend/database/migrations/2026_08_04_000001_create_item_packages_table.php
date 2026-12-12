@@ -22,7 +22,7 @@ return new class extends Migration
         });
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE item_packages
             ADD CONSTRAINT chk_item_packages_quantity
             CHECK (quantity > 0)

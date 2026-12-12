@@ -25,7 +25,7 @@ return new class extends Migration
         });
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE flock_notes
             ADD CONSTRAINT chk_flock_note_type
             CHECK (note_type IN ('general', 'instruction', 'operational', 'alert'))

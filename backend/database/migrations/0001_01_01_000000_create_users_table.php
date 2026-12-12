@@ -29,7 +29,7 @@ return new class extends Migration
         });
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE users
             ADD CONSTRAINT chk_users_status
             CHECK (status IN ('active', 'inactive', 'suspended'))

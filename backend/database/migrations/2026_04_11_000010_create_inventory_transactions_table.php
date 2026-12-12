@@ -37,7 +37,7 @@ return new class extends Migration
         });
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE inventory_transactions
             ADD CONSTRAINT chk_inv_txn_type
             CHECK (transaction_type IN ('purchase', 'consumption', 'adjustment', 'return', 'transfer'))
@@ -45,7 +45,7 @@ return new class extends Migration
         }
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE inventory_transactions
             ADD CONSTRAINT chk_inv_txn_direction
             CHECK (direction IN ('in', 'out'))
@@ -53,7 +53,7 @@ return new class extends Migration
         }
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE inventory_transactions
             ADD CONSTRAINT chk_inv_txn_payment_status
             CHECK (payment_status IS NULL OR payment_status IN ('paid', 'unpaid', 'partial', 'debt'))
@@ -61,7 +61,7 @@ return new class extends Migration
         }
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE inventory_transactions
             ADD CONSTRAINT chk_inv_txn_quantity
             CHECK (computed_quantity > 0)
@@ -69,7 +69,7 @@ return new class extends Migration
         }
 
         // فهرس جزئي للحركات المرتبطة بفوج فقط
-        DB::statement("
+        \App\Support\PgOnly::statement("
             CREATE INDEX idx_inv_txn_flock
             ON inventory_transactions (flock_id)
             WHERE flock_id IS NOT NULL

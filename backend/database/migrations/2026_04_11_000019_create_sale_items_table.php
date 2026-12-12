@@ -26,7 +26,7 @@ return new class extends Migration
         });
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE sale_items
             ADD CONSTRAINT chk_sale_items_birds_count
             CHECK (birds_count > 0)
@@ -34,7 +34,7 @@ return new class extends Migration
         }
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE sale_items
             ADD CONSTRAINT chk_sale_items_weight
             CHECK (total_weight_kg > 0)

@@ -26,7 +26,7 @@ return new class extends Migration
         });
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE farm_partner_shares
             ADD CONSTRAINT chk_share_percent_range
             CHECK (share_percent >= 0 AND share_percent <= 100)
@@ -34,7 +34,7 @@ return new class extends Migration
         }
 
         if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
-            DB::statement("
+            \App\Support\PgOnly::statement("
             ALTER TABLE farm_partner_shares
             ADD CONSTRAINT chk_share_effective_dates
             CHECK (effective_to IS NULL OR effective_to >= effective_from)

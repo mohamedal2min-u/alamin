@@ -12,10 +12,10 @@ return new class extends Migration
         }
 
         // Drop old CHECK constraint
-        DB::statement('ALTER TABLE expenses DROP CONSTRAINT IF EXISTS chk_expenses_payment_status');
+        \App\Support\PgOnly::statement('ALTER TABLE expenses DROP CONSTRAINT IF EXISTS chk_expenses_payment_status');
 
         // Add new CHECK constraint with 'unpaid' replacing 'debt'
-        DB::statement("
+        \App\Support\PgOnly::statement("
             ALTER TABLE expenses
             ADD CONSTRAINT chk_expenses_payment_status
             CHECK (payment_status IN ('paid', 'partial', 'unpaid'))
@@ -33,8 +33,8 @@ return new class extends Migration
             return;
         }
 
-        DB::statement('ALTER TABLE expenses DROP CONSTRAINT IF EXISTS chk_expenses_payment_status');
-        DB::statement("
+        \App\Support\PgOnly::statement('ALTER TABLE expenses DROP CONSTRAINT IF EXISTS chk_expenses_payment_status');
+        \App\Support\PgOnly::statement("
             ALTER TABLE expenses
             ADD CONSTRAINT chk_expenses_payment_status
             CHECK (payment_status IN ('paid', 'partial', 'debt'))
